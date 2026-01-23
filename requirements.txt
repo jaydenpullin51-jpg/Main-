@@ -1,0 +1,26 @@
+# Social Media APIs and Scraping
+instagrapi==2.0.0
+tweepy==4.14.0
+playwright==1.40.0
+requests==2.31.0
+beautifulsoup4==4.12.2
+
+# Data Processing
+pandas==2.1.4
+python-dotenv==1.0.0
+
+# Database
+sqlalchemy==2.0.23
+alembic==1.13.1
+
+# Web Dashboard
+flask==3.0.0
+flask-cors==4.0.0
+
+# Export and Reporting
+openpyxl==3.1.2
+jinja2==3.1.2
+
+# Rate Limiting and Utilities
+ratelimit==2.2.1
+python-dateutil==2.8.2

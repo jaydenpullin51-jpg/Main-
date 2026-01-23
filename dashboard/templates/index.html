@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podcast Prospect Finder - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1>🎙️ Tyson Hockley's Podcast Prospect Finder</h1>
+            <p>Find and manage podcast guest prospects</p>
+        </header>
+
+        <!-- Stats Overview -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="total-prospects">0</div>
+                    <div class="stat-label">Total Prospects</div>
+                </div>
+            </div>
+
+            <div class="stat-card highlight">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="high-priority">0</div>
+                    <div class="stat-label">High Priority</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✉️</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="contacted">0</div>
+                    <div class="stat-label">Contacted</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="qualified">0</div>
+                    <div class="stat-label">Qualified</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters-section">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label>Platform</label>
+                    <select id="filter-platform" class="filter-select">
+                        <option value="all">All Platforms</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="twitter">Twitter/X</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select id="filter-category" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="influencer">Influencer</option>
+                        <option value="information_product_coach">Coach</option>
+                        <option value="ecom_or_brand_owner">Ecom/Brand</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Min Score</label>
+                    <select id="filter-score" class="filter-select">
+                        <option value="0">All Scores</option>
+                        <option value="80">80+</option>
+                        <option value="100">100+ (High Priority)</option>
+                        <option value="120">120+ (Very High)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select id="filter-status" class="filter-select">
+                        <option value="all">All Status</option>
+                        <option value="new">New</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="interested">Interested</option>
+                        <option value="qualified">Qualified</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <button id="export-btn" class="btn btn-export">📊 Export to Excel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prospects List -->
+        <section class="prospects-section">
+            <div class="section-header">
+                <h2>Prospects</h2>
+                <div class="sort-controls">
+                    <label>Sort by:</label>
+                    <select id="sort-by" class="filter-select">
+                        <option value="priority_score">Priority Score</option>
+                        <option value="follower_count">Followers</option>
+                        <option value="engagement_rate">Engagement</option>
+                        <option value="posts_per_week">Posting Frequency</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="prospects-container" class="prospects-grid">
+                <div class="loading">Loading prospects...</div>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

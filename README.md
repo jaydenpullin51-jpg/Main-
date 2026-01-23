@@ -1,4 +1,67 @@
-# Webinar Funnel Proposal for Sam Harborne
+# Marketing & Lead Generation Tools
+
+This repository contains two powerful tools:
+
+1. **🎙️ Podcast Prospect Finder** - Automated lead generation tool for finding podcast guests
+2. **📈 Webinar Funnel Proposal Website** - Professional proposal site for Sam Harborne
+
+---
+
+## 🎙️ Podcast Prospect Finder
+
+**An automated tool to find and manage podcast guest prospects for Tyson Hockley's Podcast.**
+
+### What It Does
+- Finds influencers, coaches, and brand owners on Instagram & Twitter/X
+- Filters by follower count (under 30k), posting frequency (7+ per week)
+- **PRIORITY**: Automatically boosts prospects who follow Andrew Tate, Sneako, Tristan Tate, Nick Fuentes
+- Scores and ranks leads automatically
+- Professional dashboard to manage outreach
+- Export to Excel for CRM integration
+
+### Quick Start
+
+**1. Install dependencies:**
+```bash
+pip install -r requirements.txt
+```
+
+**2. Set up credentials:**
+```bash
+cp .env.example .env
+# Edit .env and add your Instagram/Twitter API credentials
+```
+
+**3. Run the finder:**
+```bash
+python find_prospects.py
+```
+
+Or use the interactive CLI:
+- Search Instagram by hashtag, location, or followers
+- Search Twitter by keyword or followers
+- Quick search (recommended) - searches priority accounts
+
+**4. View results:**
+```bash
+python dashboard/app.py
+# Open http://localhost:5000
+```
+
+### Features
+- ✅ Multi-platform search (Instagram, Twitter/X)
+- ✅ Smart lead scoring (0-150 points)
+- ✅ Priority boosting for specific follows
+- ✅ Beautiful web dashboard
+- ✅ Excel export
+- ✅ Contact tracking
+- ✅ Auto-categorization (influencer, coach, ecom)
+
+📖 **Full documentation:** [PROSPECT_FINDER_README.md](PROSPECT_FINDER_README.md)
+
+---
+
+## 📈 Webinar Funnel Proposal for Sam Harborne
 
 A professional, high-converting website designed to pitch a monthly organic webinar funnel strategy to Sam Harborne for his video editing course/mentorship business.
 
