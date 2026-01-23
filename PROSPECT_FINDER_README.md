@@ -30,7 +30,8 @@ Finds prospects who match these criteria:
 - Filter by platform, category, score, and status
 - Sort by priority score, followers, engagement, or posting frequency
 - Track contact status and manage outreach
-- Export to Excel for CRM/outreach tools
+- **Export to Excel** for CRM/outreach tools
+- **Export to Google Sheets** with one click (formatted & shareable)
 
 ### Smart Categorization
 - Automatically categorizes prospects based on bio analysis
@@ -63,6 +64,12 @@ Edit `.env` and add your credentials:
 2. Create a new app
 3. Generate API keys and tokens
 4. Add to `.env` file
+
+#### Google Sheets Export (Optional)
+To enable one-click export to Google Sheets:
+1. Follow the [Google Sheets Setup Guide](GOOGLE_SHEETS_SETUP.md)
+2. Takes ~10 minutes
+3. Creates formatted, shareable spreadsheets automatically
 
 ### 3. Run Your First Search
 
@@ -219,12 +226,30 @@ Edit `prospect_finder/scoring/lead_scorer.py` to change how prospects are catego
 
 ## 📤 Exporting Data
 
-The dashboard allows you to export prospects to Excel with all their information:
-1. Apply filters (platform, category, min score)
-2. Click "Export to Excel" button
-3. Opens in Excel/Google Sheets
+### Export to Excel
 
-Excel export includes:
+The dashboard allows you to export prospects to Excel:
+1. Apply filters (platform, category, min score)
+2. Click **"Export to Excel"** button
+3. Downloads .xlsx file
+
+### Export to Google Sheets
+
+For shareable, cloud-based exports:
+1. Set up Google Sheets integration ([Setup Guide](GOOGLE_SHEETS_SETUP.md))
+2. Apply filters in dashboard
+3. Click **"Export to Google Sheets"** button
+4. Automatically creates and opens formatted spreadsheet
+5. Get shareable link
+
+**Benefits:**
+- ✅ Beautifully formatted with color headers
+- ✅ Publicly shareable (view-only)
+- ✅ Opens automatically in browser
+- ✅ Perfect for team collaboration
+- ✅ Can share with specific people
+
+Both exports include:
 - Username and full name
 - Follower count and engagement metrics
 - Category and verification status

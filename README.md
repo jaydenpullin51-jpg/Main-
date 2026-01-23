@@ -54,6 +54,7 @@ python dashboard/app.py
 - ✅ Priority boosting for specific follows
 - ✅ Beautiful web dashboard
 - ✅ Excel export
+- ✅ **Google Sheets export** (one-click, formatted, shareable)
 - ✅ Contact tracking
 - ✅ Auto-categorization (influencer, coach, ecom)
 

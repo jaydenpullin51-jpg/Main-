@@ -9,6 +9,13 @@ from io import BytesIO
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from prospect_finder.database.models import Prospect, SearchLog, get_session
 
+try:
+    from prospect_finder.export.google_sheets_exporter import GoogleSheetsExporter
+    GOOGLE_SHEETS_AVAILABLE = True
+except ImportError:
+    GOOGLE_SHEETS_AVAILABLE = False
+    print("Note: Google Sheets export not available. Install dependencies and add credentials.")
+
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'your-secret-key-here'
 
@@ -225,6 +232,61 @@ def export_prospects():
         as_attachment=True,
         download_name=f'prospects_{datetime.now().strftime("%Y%m%d")}.xlsx'
     )
+
+@app.route('/api/export-google-sheets')
+def export_to_google_sheets():
+    """Export prospects to Google Sheets"""
+    if not GOOGLE_SHEETS_AVAILABLE:
+        return jsonify({
+            'error': 'Google Sheets integration not available',
+            'message': 'Install dependencies and set up credentials'
+        }), 500
+
+    try:
+        # Get filter parameters
+        platform = request.args.get('platform', 'all')
+        min_score = request.args.get('min_score', 0, type=int)
+
+        # Create exporter
+        exporter = GoogleSheetsExporter()
+
+        # Generate spreadsheet name
+        spreadsheet_name = f"Podcast Prospects - {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+
+        # Export
+        spreadsheet_url = exporter.export_prospects(
+            spreadsheet_name=spreadsheet_name,
+            platform=platform,
+            min_score=min_score
+        )
+
+        if spreadsheet_url:
+            return jsonify({
+                'success': True,
+                'url': spreadsheet_url,
+                'message': 'Prospects exported to Google Sheets successfully'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'message': 'No prospects found matching criteria'
+            }), 404
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': str(e),
+            'message': 'Failed to export to Google Sheets. Check your credentials.'
+        }), 500
+
+@app.route('/api/google-sheets-status')
+def google_sheets_status():
+    """Check if Google Sheets integration is available"""
+    credentials_exists = os.path.exists('google_credentials.json')
+    return jsonify({
+        'available': GOOGLE_SHEETS_AVAILABLE and credentials_exists,
+        'credentials_exists': credentials_exists
+    })
 
 if __name__ == '__main__':
     print("\n" + "="*60)

@@ -14,8 +14,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('filter-status').addEventListener('change', loadProspects);
     document.getElementById('sort-by').addEventListener('change', loadProspects);
 
-    // Export button
+    // Export buttons
     document.getElementById('export-btn').addEventListener('click', exportProspects);
+    document.getElementById('google-sheets-btn').addEventListener('click', exportToGoogleSheets);
+
+    // Check Google Sheets availability
+    checkGoogleSheetsStatus();
 });
 
 // Load statistics
@@ -234,4 +238,71 @@ function exportProspects() {
     });
 
     window.location.href = `/api/export?${params}`;
+}
+
+// Check if Google Sheets is available
+async function checkGoogleSheetsStatus() {
+    try {
+        const response = await fetch('/api/google-sheets-status');
+        const status = await response.json();
+
+        const btn = document.getElementById('google-sheets-btn');
+
+        if (!status.available) {
+            btn.disabled = true;
+            btn.title = 'Google Sheets not configured. See setup guide.';
+            if (!status.credentials_exists) {
+                btn.textContent = '📗 Google Sheets (Setup Required)';
+            }
+        }
+    } catch (error) {
+        console.error('Error checking Google Sheets status:', error);
+    }
+}
+
+// Export prospects to Google Sheets
+async function exportToGoogleSheets() {
+    const btn = document.getElementById('google-sheets-btn');
+    const originalText = btn.textContent;
+
+    btn.disabled = true;
+    btn.textContent = '⏳ Exporting...';
+
+    const platform = document.getElementById('filter-platform').value;
+    const minScore = document.getElementById('filter-score').value;
+
+    const params = new URLSearchParams({
+        platform,
+        min_score: minScore
+    });
+
+    try {
+        const response = await fetch(`/api/export-google-sheets?${params}`);
+        const result = await response.json();
+
+        if (result.success) {
+            btn.textContent = '✅ Exported!';
+
+            // Show success message with link
+            alert(`✅ Successfully exported to Google Sheets!\n\nClick OK to open the spreadsheet.`);
+
+            // Open the spreadsheet in a new tab
+            window.open(result.url, '_blank');
+
+            // Reset button after 3 seconds
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 3000);
+        } else {
+            alert(`❌ Export failed: ${result.message || 'Unknown error'}`);
+            btn.textContent = originalText;
+            btn.disabled = false;
+        }
+    } catch (error) {
+        console.error('Error exporting to Google Sheets:', error);
+        alert('❌ Export failed. Check console for details.');
+        btn.textContent = originalText;
+        btn.disabled = false;
+    }
 }

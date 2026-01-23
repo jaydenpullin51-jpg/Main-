@@ -144,6 +144,12 @@ body {
     transition: all 0.3s ease;
 }
 
+.export-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 .btn-export {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
@@ -153,6 +159,23 @@ body {
 .btn-export:hover {
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-google-sheets {
+    background: linear-gradient(135deg, #34a853 0%, #0f9d58 100%);
+    color: white;
+    width: 100%;
+}
+
+.btn-google-sheets:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 168, 83, 0.4);
+}
+
+.btn-google-sheets:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 
 /* Prospects Section */
